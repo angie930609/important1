@@ -25,11 +25,11 @@ TOKEN = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
 USER_ID = os.environ.get("LINE_USER_ID", "").strip()
 
 SLOT_RE = re.compile(
-    r"(?<![0-9A-Za-z])([0-9][0-9A-Z]{4})\s*([\u4e00-\u9fff]{2,4})\s*(?:[（(]\s*([^）)]{1,8}?)\s*[）)])?"
+    r"(?<![0-9A-Za-z])([0-9][0-9A-Z]{4})\s*([\u4e00-\u9fff]{2,4})\s*(?:[（(]\s*([^）)]{1,30}?)\s*[）)])?"
 )
 DATE_RE = re.compile(r"(\d{1,2})\s*[/月]\s*(\d{1,2})")
 SESSION_NAME = {"1": "上午", "2": "下午", "3": "夜診"}
-BLOCKED_WORDS = ("額滿", "停診", "休診", "暫停", "截止")
+BLOCKED_WORDS = ("額滿", "停診", "休診", "暫停", "截止", "超過", "開放時間", "已過", "不開放")
 
 
 def fetch(url):
